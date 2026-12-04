@@ -1,0 +1,5 @@
+numpy==2.2.6
+ortools==9.15.6755
+pandas==3.1.2
+python-sat==1.9.dev25
+scipy==1.18.0

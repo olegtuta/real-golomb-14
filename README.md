@@ -1,5 +1,7 @@
 # A lower bound for real Golomb rulers with fourteen marks
 
+[Version 2](v2/README.md) proves the exact minimum is **127** and provides the new preprint and verification files.
+
 This repository accompanies the preprint by Oleg Kyzlasov. It establishes
 `122 <= G_R(14) <= 127`, where each positive indexed distance is at least
 one and any two indexed distances differ by at least one.

@@ -1,0 +1,25 @@
+{
+  "marks": 14,
+  "exact_minimum": 127,
+  "verified_ruler": [
+    0,
+    4,
+    6,
+    20,
+    35,
+    52,
+    59,
+    77,
+    78,
+    86,
+    89,
+    99,
+    122,
+    127
+  ],
+  "lower_floor_sha256": "592c6e020f817bdfac9639f3c5d0fef6d4c9c381edcab5303b8fe112a47096ad",
+  "regions_sha256": "6a4b68a2f5a2372b815a3a906671ba1333ab88de3a0cc436d43b4897a113b9d8",
+  "refreshed_cover_sha256": "2ba3bf76d3fc55fcfb2cef52f0bd9070816fce0efa3d29f0d415bce34844ceb4",
+  "c15_55_sha256": "1494c3bc2f8910db8a8b6c9fe187a53e31aa404fc7c1ec796138c8a7e11c3329",
+  "c15_57_sha256": "d7d284c7e8094f2cf242491a026d93cc93c6e69d81a8339008f2d16e18569bcd"
+}

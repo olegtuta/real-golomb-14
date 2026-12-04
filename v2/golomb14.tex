@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The minimum length of a real Golomb ruler with fourteen marks},
+  pdfauthor={Oleg Kyzlasov}, pdflang={en}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\GR}{G_{\mathbb R}}
+\newcommand{\GZ}{G_{\mathbb Z}}
+\newcommand{\diff}[2]{d_{#1,#2}}
+
+\title{The minimum length of a real Golomb ruler\\with fourteen marks}
+\author{Oleg Kyzlasov}
+\date{4 December 2026 \quad (version 2)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A real ruler is \(1\)-separated if all its positive pairwise distances are
+at least one and any two distances indexed by different pairs of marks
+differ by at least one. We prove by an exhaustive computation with
+exact certificates that the minimum length of a \(1\)-separated real
+ruler with fourteen marks is \(127\). It equals the integer minimum.
+The computation covers the real domain by comparisons of distances.
+The known integer ruler of length \(127\) attains the bound.
+\end{abstract}
+
+\section{The result}
+
+Let \(0=x_0<x_1<\cdots<x_{n-1}=L\), and write
+\(\diff{i}{j}=x_j-x_i\) for \(0\le i<j<n\). The ruler is
+\emph{\(1\)-separated} if \(\diff{i}{j}\ge1\) for every pair and
+\[
+ |\diff{i}{j}-\diff{k}{\ell}|\ge1
+ \qquad ((i,j)\ne(k,\ell)).
+\]
+Write \(\GR(n)\) for the minimum length of such a ruler and \(\GZ(n)\)
+for the minimum with integer marks. The first minimum is attained.
+Indeed, after fixing \(x_0=0\) and bounding the length by that of an
+integer example, the admissible points form a nonempty closed subset of a
+compact box.
+
+Notik \cite{notik} proved equality of the real and integer minima through
+ten marks by certifying lower bounds over regions specified by comparisons
+of distances. Genkin \cite{genkin} extended the equalities through twelve
+marks, and Park and Ara \cite{park} obtained \(\GR(13)=106\).
+Shearer \cite{shearer} proved \(\GZ(14)=127\) and uniqueness up to
+translation and reflection in the integer problem.
+
+\begin{theorem}\label{thm:bound}
+For fourteen marks,
+\[
+ \GR(14)=\GZ(14)=127.
+\]
+\end{theorem}
+
+For the upper bound use the integer marks
+\[
+ (0,4,6,20,35,52,59,77,78,86,89,99,122,127).
+ \tag{1}\label{eq:witness}
+\]
+Their \(91\) positive distances are distinct integers. The first
+version of this paper proved \(122\le \GR(14)\le127\).
+The computation below excludes every length shorter than \(127\).
+
+\section{Inequalities in gap coordinates}
+
+Write \(g_i=x_{i+1}-x_i\) for \(0\le i\le12\). Every distance is a
+consecutive sum of gaps, and \(L=\sum_i g_i\). Reflection reverses
+the gaps and preserves \(L\). The two end gaps are distinct indexed
+distances and differ by at least one, so we may impose
+\(g_{12}-g_0\ge1\).
+
+A block of \(m\) consecutive marks is itself a \(1\)-separated
+ruler after translation. Certificates can therefore use
+\(\diff{i}{j}\ge\GR(j-i+1)\) with a certified lower bound in
+place of \(\GR(j-i+1)\). The values used as premises are bounded
+by the following table.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+m & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13\\ \hline
+\text{lower bound} & 1 & 3 & 6 & 11 & 17 & 25 & 34 & 44 & 55 & 72 & 85 & 106
+\end{array}
+\]
+The first three entries follow by counting the distances. The other
+entries are from \cite{notik,genkin,park}. Some parts of the computation
+use weaker bounds from the same table of admissible inequalities. For the
+full interval the elementary row is \(L\ge91\).
+
+If \(a_1<\cdots<a_r\) are numbers with \(a_1\ge1\) and successive
+gaps at least one, then \(\sum_i a_i\ge r(r+1)/2\). The certificates
+apply this observation to three types of collections.
+\begin{enumerate}
+\item A set of distinct indexed distances.
+\item The numbers \(L-d\) for a set of distinct indexed proper distances
+      \(d\). Each omits at least one gap and is at least one. Their
+      separations are unchanged.
+\item Distances translated by an anchor interval length \(a\). For a
+      set of intervals properly containing the anchor use \(d-a\);
+      for a set of proper subintervals of the anchor use \(a-d\).
+      In either case the numbers are at least one, and their
+      separations are those of the selected distances.
+\end{enumerate}
+These rows are valid throughout the canonically oriented problem.
+A comparison row is local to its branch.
+
+\section{The lower-bound certificate}
+
+At a split comparing distinct indexed distances \(u,v\), the two
+children impose \(u-v\ge1\) and \(v-u\ge1\), respectively.
+Each admissible ruler satisfies exactly one of these inequalities.
+An outer partition is checked by matching the comparison at every
+pair of children and verifying that both signs are present.
+
+Let \(a_i\cdot g\ge b_i\) be the available inequalities at a leaf.
+A certificate gives nonnegative integer weights \(w_i\) and an
+integer \(q\ge0\). The checker verifies
+\[
+  \sum_i w_i a_i=q(1,\ldots,1).
+\]
+For \(q>0\), it checks \(\sum_i w_i b_i\ge qT\), which proves
+\(L\ge T\). A strict certificate uses \(>qT\). For \(q=0\),
+a positive weighted right-hand side certifies infeasibility.
+The search may use floating-point linear programming to propose
+weights. Every accepted identity is checked in exact arithmetic.
+
+\paragraph{Additional inequalities.}
+Within a comparison region, a directed path of \(k\) known
+comparisons between distances implies separation by at least \(k\).
+Distance windows are also certified by rational linear combinations
+of available rows. When a window is expressed on a scaled integer
+grid of coefficients, its lower endpoint is rounded down and its
+upper endpoint up. The variables \(g_i\) remain real.
+To establish an additional comparison in a band \(a\le L<b\),
+the calculation excludes the opposite sign in that band.
+The archived conditional arguments retain their original
+comparison and length premises.
+
+Some target-\(127\) searches also use two disjoint families of
+comparisons, of sizes \(25\) and \(26\), with specified reference
+signs. Separate certificates show that a ruler of length less than
+\(127\) must reverse at least \(10\) signs in the first family and
+at least \(8\) in the second. A branch can be discarded once its
+implied signs leave too few possible reversals in either family.
+A signed comparison implies a reference sign if the corresponding
+difference of interval vectors dominates it coefficientwise,
+since the gaps are positive.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+The witness in \eqref{eq:witness} supplies the upper bound.
+For the lower bound the computation first verifies \(L\ge125\)
+for the full problem. The target-\(127\) cover starts from a
+partition of \(256\) comparison regions, of which \(253\) are
+closed by directly checked subtrees. The three residual regions
+are identified in the archive by their comparison paths.
+
+For two of the three regions, separate covers close the bands
+\([125,126)\) and \([126,127)\). In the third, a separate cover excludes
+\([125,126)\). Intersecting the remaining target-\(127\) paths
+with the conditioned cover for \([126,127)\) gives four cases.
+Their paths are covered by the two final proofs recorded as
+\texttt{C15-55} and \texttt{C15-57}. The first verifies a complete
+subtree that contains three of the four cases. The second combines
+independent refinements of the fourth case and checks that no
+compatible intersection remains. The final coverage check verifies
+that these exclusions account for the entire partition.
+Thus every admissible ruler has \(L\ge127\).
+\end{proof}
+
+\paragraph{Verification files.}
+The \href{https://github.com/olegtuta/real-golomb-14/tree/main/v2}{accompanying repository}
+provides the final coverage report, its inputs, and verification code.
+The report ties each stage to its inputs by SHA-256. The coverage
+checker reconstructs the partitions, rechecks the rational arguments
+on which the final closures depend, and verifies the upper-bound ruler.
+For large native subtrees the archive records the outputs of separate
+exact C++ checkers run on the generated streams. The coverage replay
+checks those records and their scope. Leaf-by-leaf verification of
+such a subtree requires its stream or regeneration from the
+corresponding generator and inputs. See the repository for the
+distinction between the two replay procedures and their prerequisites.
+\section{An obstruction from rounding}
+
+The first version used the following rounding argument, which relies
+on the integer uniqueness result and the weights in
+Table~\ref{tab:chamber}.
+
+\begin{lemma}\label{lem:round}
+If a \(1\)-separated real ruler with fourteen marks has length less than
+\(127\), then for every real \(t\) the integer vector with entries
+\(\lfloor x_i+t\rfloor\) has two equal indexed distances.
+Consequently the fractional parts of its marks cannot all lie on an
+arc of length less than \(1/2\) in \(\mathbb R/\mathbb Z\).
+\end{lemma}
+
+\begin{proof}
+An indexed distance \(d\) rounds to either \(\lfloor d\rfloor\) or
+\(\lceil d\rceil\). If \(e\ge d+1\) then
+\(\lceil d\rceil\le\lfloor e\rfloor\), so rounding preserves the
+weak order of all indexed distances. Each rounded distance is
+positive. Suppose a shift gives no ties. The resulting integer ruler
+has length at most \(127\), hence exactly \(127\) by \cite{shearer}.
+By the uniqueness result in \cite{shearer}, its order of distances
+is the order of \eqref{eq:witness} after reflection if necessary.
+The original distances have the same order.
+
+Table~\ref{tab:chamber} lists comparisons valid in this order.
+Multiplying each inequality by the indicated weight and summing gives
+\(x_{13}-x_0\ge127\). In fact the coefficients of all interior
+marks cancel and the weights sum to \(127\). This contradicts the
+assumed length. Chamber optimality of \eqref{eq:witness} also follows
+from the Singer-ruler results in \cite{notik,mazhang}.
+
+If all fractional parts lie on an arc of length \(w<1/2\), choose
+the shift so the shifted fractional parts lie in a single real interval
+of length \(w\) within \([0,1)\). Each distance then changes by at
+most \(w\) in absolute value. The separation of any two distances
+changes by at most \(2w<1\), so this shift produces no ties.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Weights proving the length bound in the order of
+\eqref{eq:witness}. Each row uses \(d_{\rm large}-d_{\rm small}\ge1\).}
+\label{tab:chamber}
+\begin{tabular}{ccc@{\qquad}ccc}
+\toprule
+Smaller & Larger & Weight & Smaller & Larger & Weight\\
+\midrule
+\(d_{1,2}\)&\(d_{9,10}\)&17 & \(d_{3,4}\)&\(d_{1,3}\)&4\\
+\(d_{9,10}\)&\(d_{0,1}\)&10 & \(d_{1,3}\)&\(d_{4,5}\)&8\\
+\(d_{0,1}\)&\(d_{12,13}\)&26 & \(d_{4,6}\)&\(d_{5,7}\)&7\\
+\(d_{12,13}\)&\(d_{0,2}\)&26 & \(d_{5,7}\)&\(d_{5,8}\)&7\\
+\(d_{0,2}\)&\(d_{5,6}\)&9 & \(d_{6,10}\)&\(d_{1,4}\)&5\\
+\(d_{5,6}\)&\(d_{8,9}\)&7 & \(d_{5,10}\)&\(d_{10,13}\)&1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{genkin}
+V. Genkin, \emph{Real and integer Golomb ruler optima agree up to 12 marks},
+preprint, 2026. \href{https://doi.org/10.5281/zenodo.24458582}{doi:10.5281/zenodo.24458582}.
+
+\bibitem{mazhang}
+H. Ma and W. Zhang, \emph{Proof of Notik's Singer-ruler conjecture
+with sparse certificates}, preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.24446067}{doi:10.5281/zenodo.24446067}.
+
+\bibitem{notik}
+E. Notik, \emph{Golomb rulers with real marks: the real and integer
+optima agree up to ten marks}, preprint, 2026.
+\href{https://arxiv.org/abs/2611.22656v2}{arXiv:2611.22656v2}.
+
+\bibitem{park}
+J. Park and Ara, \emph{The minimum length of a 13-mark real Golomb
+ruler is 106: a reproducible computational proof}, preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.24482041}{doi:10.5281/zenodo.24482041}.
+
+\bibitem{shearer}
+J. B. Shearer, \emph{Some new optimum Golomb rulers},
+IEEE Transactions on Information Theory 36 (1990), 183--184.
+\href{https://doi.org/10.1109/18.50388}{doi:10.1109/18.50388}.
+
+\bibitem{sisyphus}
+Sisyphus-usiy, \emph{The shortest real 11-mark Golomb ruler has length 72},
+software and certificate, 2026.
+\href{https://github.com/Sisyphus-usiy/golomb-r11/tree/db1368fabd005c24ef92cfa630a2bb7933b68584}{GitHub, revision \texttt{db1368f}}.
+\end{thebibliography}
+
+\end{document}
